@@ -16,7 +16,7 @@ That gap between the *formal* organization chart and the *informal* one is where
 
 Below is the same ten-scenario diagnostic we use in our executive masterclass. Each scenario describes a concrete behavior: a sign-off that takes days, an escalation that reliably bypasses the manual, a report only one person knows how to produce. You rate how often it happens in your company.
 
-From those answers you get a **Structural Alignment Score** (15%–100%), an **organizational archetype**, and **three prescriptions** you can act on this week.
+From those answers you see your **Structural Alignment Score** (15%–100%) and your **organizational archetype** right on this page. Your full one-page report — what the archetype means for your company plus **three prescriptions** you can act on this week — arrives by email.
 
 The pattern behind the score tells you which failure mode you are drifting toward:
 

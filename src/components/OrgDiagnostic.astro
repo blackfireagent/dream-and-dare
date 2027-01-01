@@ -1,6 +1,8 @@
 ---
 // Inline organizational diagnostic widget, embedded inside a post.
 // Posts opt in with frontmatter: embed: diagnostic
+// On-page result = score + archetype type only. The detailed report
+// (archetype read-out + three prescriptions) is delivered by email.
 const courseUrl = "https://dreamanddare-course-platform.vercel.app/?course=01_business-organization";
 ---
 
@@ -8,83 +10,91 @@ const courseUrl = "https://dreamanddare-course-platform.vercel.app/?course=01_bu
 	<div class="diag-intro">
 		<span class="diag-badge">Free · 4 minutes · No signup to start</span>
 		<h2 class="diag-title">Is your structure helping you grow — or holding you back?</h2>
-		<p class="diag-sub">Rate how often each of these ten behaviors happens in your company. You'll get a Structural Alignment Score, your organizational archetype, and three concrete prescriptions.</p>
+		<p class="diag-sub">Rate how often each of these ten behaviors happens in your company. You'll see your Structural Alignment Score and your organizational archetype on screen — the full report with three concrete prescriptions is emailed to you.</p>
 	</div>
 
 	<div class="diag-layout">
-		<div class="panel">
-			<div class="panel-head">
-				<h3 id="od-progress-label">Scenario 1 of 10</h3>
-				<div class="progress-track"><div class="progress-fill" id="od-progress-fill"></div></div>
+		<div class="quiz-col">
+			<div class="panel quiz-panel" id="od-quiz">
+				<div class="panel-head">
+					<h3 id="od-progress-label">Scenario 1 of 10</h3>
+					<div class="progress-track"><div class="progress-fill" id="od-progress-fill"></div></div>
+				</div>
+				<div>
+					<span class="scenario-tag" id="od-scenario-tag">Shadow Process</span>
+					<h4 class="scenario-title" id="od-scenario-title">Loading…</h4>
+					<p class="scenario-text" id="od-scenario-text"></p>
+					<div class="choices" id="od-choices"></div>
+				</div>
+				<div class="nav-row">
+					<button class="btn btn-secondary" id="od-back-btn" disabled>Back</button>
+					<span class="counter" id="od-counter">1 / 10</span>
+					<button class="btn btn-primary" id="od-next-btn" disabled>Next</button>
+				</div>
 			</div>
-			<div>
-				<span class="scenario-tag" id="od-scenario-tag">Shadow Process</span>
-				<h4 class="scenario-title" id="od-scenario-title">Loading…</h4>
-				<p class="scenario-text" id="od-scenario-text"></p>
-				<div class="choices" id="od-choices"></div>
-			</div>
-			<div class="nav-row">
-				<button class="btn btn-secondary" id="od-back-btn" disabled>Back</button>
-				<span class="counter" id="od-counter">1 / 10</span>
-				<button class="btn btn-primary" id="od-next-btn" disabled>Next</button>
+
+			<div class="panel gate" id="od-gate" hidden>
+				<span class="gate-kicker">Report ready</span>
+				<h3>Where should we send your full report?</h3>
+				<p class="gate-score-line" id="od-gate-summary"></p>
+				<p class="gate-copy">The email holds your one-page report: what your archetype means for your company, and three prescriptions you can act on this week.</p>
+				<form id="od-gate-form">
+					<div class="form-row">
+						<div class="form-group">
+							<label for="od-name">Name</label>
+							<input type="text" id="od-name" name="name" placeholder="Alex" autocomplete="name" />
+						</div>
+						<div class="form-group">
+							<label for="od-email">Work email <span aria-hidden="true">*</span></label>
+							<input type="email" id="od-email" name="email" placeholder="alex@company.com" required autocomplete="email" />
+						</div>
+					</div>
+					<div class="form-row">
+						<div class="form-group">
+							<label for="od-company">Company</label>
+							<input type="text" id="od-company" name="company" placeholder="Northwind GmbH" autocomplete="organization" />
+						</div>
+						<div class="form-group">
+							<label for="od-companySize">Team size</label>
+							<select id="od-companySize" name="companySize">
+								<option value="">Select…</option>
+								<option value="1-10">1–10</option>
+								<option value="11-50">11–50</option>
+								<option value="51-200">51–200</option>
+								<option value="201-500">201–500</option>
+								<option value="500+">500+</option>
+							</select>
+						</div>
+					</div>
+					<button type="submit" class="btn btn-primary" id="od-submit-btn">Email me my full report</button>
+					<p class="form-error" id="od-form-error" hidden></p>
+					<p class="privacy">One email with your report. No newsletter, no sharing.</p>
+				</form>
+				<button type="button" class="link-back" id="od-review-btn">← Change an answer</button>
 			</div>
 		</div>
 
-		<aside class="panel result-panel">
+		<aside class="panel result-panel" aria-live="polite">
 			<div class="score-label">Structural Alignment Score</div>
 			<div class="score-value" id="od-live-score">—</div>
 			<div class="score-sub" id="od-live-sub">Answer to see your score</div>
 			<div class="archetype-box">
 				<div class="archetype-tag">Identified Archetype</div>
 				<div class="archetype-title" id="od-live-archetype">—</div>
-				<p class="archetype-desc" id="od-live-desc"></p>
 			</div>
-			<div class="prescriptions" id="od-live-prescriptions"></div>
+			<div class="report-teaser" id="od-teaser">
+				<div class="report-teaser-title">Full report by email</div>
+				<p id="od-teaser-copy">What your archetype means for your company, plus your three prescriptions — sent to your inbox as a one-page report.</p>
+			</div>
 			<a class="btn btn-primary cta-btn" id="od-course-cta" href={courseUrl}>Explore the course — EUR 99</a>
 			<p class="cta-note">The Adaptive Organization · 6 chapters · includes a 30-day Business Minecraft simulation licence.</p>
 		</aside>
-	</div>
-
-	<div class="gate panel" id="od-gate" hidden>
-		<h3>Get your full report — and keep it</h3>
-		<p class="gate-copy">Your score, archetype and three prescriptions, emailed to you as a one-page report.</p>
-		<form id="od-gate-form">
-			<div class="form-row">
-				<div class="form-group">
-					<label for="od-name">Name</label>
-					<input type="text" id="od-name" name="name" placeholder="Alex" autocomplete="name" />
-				</div>
-				<div class="form-group">
-					<label for="od-email">Work email <span aria-hidden="true">*</span></label>
-					<input type="email" id="od-email" name="email" placeholder="alex@company.com" required autocomplete="email" />
-				</div>
-			</div>
-			<div class="form-row">
-				<div class="form-group">
-					<label for="od-company">Company</label>
-					<input type="text" id="od-company" name="company" placeholder="Northwind GmbH" autocomplete="organization" />
-				</div>
-				<div class="form-group">
-					<label for="od-companySize">Team size</label>
-					<select id="od-companySize" name="companySize">
-						<option value="">Select…</option>
-						<option value="1-10">1–10</option>
-						<option value="11-50">11–50</option>
-						<option value="51-200">51–200</option>
-						<option value="201-500">201–500</option>
-						<option value="500+">500+</option>
-					</select>
-				</div>
-			</div>
-			<button type="submit" class="btn btn-primary" id="od-submit-btn">Email me my full report</button>
-			<p class="form-error" id="od-form-error" hidden></p>
-			<p class="privacy">One email with your report. No newsletter, no sharing.</p>
-		</form>
 	</div>
 </section>
 
 <script is:inline define:vars={{ courseUrl }}>
 	const API = "https://dreamanddare-course-api-485594582462.europe-west4.run.app/api/leads/diagnostic";
+	const DIAGNOSTIC_ID = "org-structure-alignment";
 
 	const scenarios = [
 		{ id: 1, title: "The Slack Backchannel Sign-Off", type: "Shadow Process", cls: "shadow", text: "Senior engineers ping product leads directly on Slack DMs for urgent scope approval because filing a formal Jira ticket takes 8 business days." },
@@ -99,37 +109,12 @@ const courseUrl = "https://dreamanddare-course-platform.vercel.app/?course=01_bu
 		{ id: 10, title: "The Tribal Knowledge Bottleneck", type: "Shadow Process", cls: "shadow", text: "Only one veteran operations specialist knows how to compile the end-of-month client reports; when she is out, reporting halts entirely." },
 	];
 
+	// On-page teaser only: the archetype name and its one-line type label.
+	// The read-out and prescriptions deliberately stay server-side and go out by email.
 	const archetypes = {
-		adaptive: {
-			title: "The Adaptive Autonomous Engine",
-			sub: "High Structural Harmony",
-			desc: "Your formal structures closely mirror real-world operational flows. Teams make decisions at the edge with high psychological safety and minimal shadow workarounds.",
-			prescriptions: [
-				"Protect the decision edge — keep spending and scope authority where the work happens; review thresholds quarterly so autonomy does not silently erode.",
-				"Codify what already works — turn the unwritten habits your teams rely on into short playbooks so growth does not dilute them.",
-				"Watch for drift — re-run this diagnostic every quarter; structural debt creeps in fastest after headcount jumps.",
-			],
-		},
-		shadow: {
-			title: "The Fragile Hero Mesh",
-			sub: "High Shadow Dependency",
-			desc: "Your business stays alive through heroic personal workarounds, backchannel DMs and tribal memory. Output is maintained, but fragility is critical if key individuals leave.",
-			prescriptions: [
-				"Formalize the shadow flow — do not punish backchannel approvals; codify them as delegated authority with clear spending thresholds.",
-				"Prune multi-signature bottlenecks — remove sequential founder sign-off on small contracts to reclaim days of execution velocity.",
-				"Kill single-person knowledge — document the one report or deploy only one veteran can run; that is your biggest bus-factor risk.",
-			],
-		},
-		formal: {
-			title: "The Bureaucratic Gridlock",
-			sub: "High Bureaucratic Drag",
-			desc: "Formal reporting lines, redundant committee sign-offs and multi-signature checklists are strangling execution velocity. Talented employees are burning out fighting friction.",
-			prescriptions: [
-				"Set decision rights, not approvals — replace sign-off chains with a single accountable owner per decision type and a spending ceiling.",
-				"Collapse the requisition loop — cap standard client agreements at two signatures; everything else becomes exception handling.",
-				"Measure cycle time — track days between request and start; friction is invisible until it is measured.",
-			],
-		},
+		adaptive: { title: "The Adaptive Autonomous Engine", sub: "High Structural Harmony" },
+		shadow: { title: "The Fragile Hero Mesh", sub: "High Shadow Dependency" },
+		formal: { title: "The Bureaucratic Gridlock", sub: "High Bureaucratic Drag" },
 	};
 
 	const choiceLabels = [
@@ -138,7 +123,10 @@ const courseUrl = "https://dreamanddare-course-platform.vercel.app/?course=01_bu
 		{ key: "widespread", label: "Widespread", hint: "A normal part of how we work" },
 	];
 
-	const state = { index: 0, answers: {}, submitted: false };
+	const TEASER_IDLE = "What your archetype means for your company, plus your three prescriptions — sent to your inbox as a one-page report.";
+	const TEASER_READY = "Your report is ready. Add your details and we'll email the full read-out and your three prescriptions.";
+
+	const state = { index: 0, answers: {}, submitted: false, finished: false };
 	const $ = (id) => document.getElementById(id);
 
 	function compute() {
@@ -157,6 +145,7 @@ const courseUrl = "https://dreamanddare-course-platform.vercel.app/?course=01_bu
 	}
 
 	function renderScenario() {
+		if (state.finished) return;
 		const sc = scenarios[state.index];
 		const current = state.answers[sc.id];
 		$("od-scenario-tag").textContent = sc.type;
@@ -205,31 +194,49 @@ const courseUrl = "https://dreamanddare-course-platform.vercel.app/?course=01_bu
 			$("od-live-score").textContent = "—";
 			$("od-live-sub").textContent = "Answer to see your score";
 			$("od-live-archetype").textContent = "—";
-			$("od-live-desc").textContent = "";
-			$("od-live-prescriptions").innerHTML = "";
+			$("od-live-score").style.color = "";
 		} else {
 			$("od-live-score").textContent = score + "%";
 			$("od-live-sub").textContent = a.sub;
 			$("od-live-archetype").textContent = a.title;
-			$("od-live-desc").textContent = a.desc;
-			const list = $("od-live-prescriptions");
-			list.innerHTML = "";
-			for (const p of a.prescriptions) {
-				const li = document.createElement("div");
-				li.className = "prescription";
-				li.textContent = p;
-				list.appendChild(li);
-			}
+			$("od-live-score").style.color = score >= 80 ? "#0d9488" : key === "shadow" ? "#d97706" : "#dc2626";
 		}
 
+		if (state.finished) return;
 		$("od-back-btn").disabled = state.index === 0;
 		$("od-next-btn").disabled = !state.answers[scenarios[state.index].id];
 		$("od-next-btn").textContent = state.index === scenarios.length - 1 ? "See my results" : "Next";
-		$("od-live-score").style.color = score >= 80 ? "#0d9488" : key === "shadow" ? "#d97706" : "#dc2626";
+	}
 
-		if (answered === scenarios.length && !state.submitted) {
-			$("od-gate").hidden = false;
+	function finish() {
+		const { score, key } = compute();
+		const a = archetypes[key];
+		state.finished = true;
+
+		$("od-quiz").hidden = true;
+		const gate = $("od-gate");
+		gate.hidden = false;
+		$("od-gate-summary").innerHTML =
+			"You scored <strong>" + score + "%</strong> — <strong>" + a.title + "</strong>.";
+		$("od-teaser-copy").textContent = TEASER_READY;
+		$("od-teaser").classList.add("is-ready");
+
+		const r = gate.getBoundingClientRect();
+		if (r.top < 80 || r.bottom > window.innerHeight) {
+			gate.scrollIntoView({ behavior: "smooth", block: "center" });
 		}
+	}
+
+	function reviewAnswers() {
+		state.finished = false;
+		$("od-gate").hidden = true;
+		$("od-quiz").hidden = false;
+		$("od-teaser-copy").textContent = TEASER_IDLE;
+		$("od-teaser").classList.remove("is-ready");
+		state.index = scenarios.length - 1;
+		renderScenario();
+		updateLive();
+		$("od-quiz").scrollIntoView({ behavior: "smooth", block: "center" });
 	}
 
 	$("od-back-btn").addEventListener("click", () => {
@@ -245,10 +252,11 @@ const courseUrl = "https://dreamanddare-course-platform.vercel.app/?course=01_bu
 			state.index += 1;
 			renderScenario();
 		} else if (!state.submitted) {
-			$("od-gate").hidden = false;
-			$("od-gate").scrollIntoView({ behavior: "smooth", block: "center" });
+			finish();
 		}
 	});
+
+	$("od-review-btn").addEventListener("click", reviewAnswers);
 
 	$("od-gate-form").addEventListener("submit", async (e) => {
 		e.preventDefault();
@@ -260,6 +268,7 @@ const courseUrl = "https://dreamanddare-course-platform.vercel.app/?course=01_bu
 		$("od-submit-btn").textContent = "Sending your report…";
 
 		const payload = {
+			diagnostic: DIAGNOSTIC_ID,
 			email,
 			name: $("od-name").value.trim() || null,
 			company: $("od-company").value.trim() || null,
@@ -279,15 +288,17 @@ const courseUrl = "https://dreamanddare-course-platform.vercel.app/?course=01_bu
 			state.submitted = true;
 			$("od-submit-btn").textContent = "Report sent";
 			$("od-gate").innerHTML =
-				'<h3>Check your inbox</h3><p class="gate-copy">Your report is on its way to <strong>' +
+				'<span class="gate-kicker">Report sent</span>' +
+				"<h3>Check your inbox</h3>" +
+				'<p class="gate-copy">Your full report is on its way to <strong>' +
 				email.replace(/</g, "&lt;") +
 				"</strong>. Score: <strong>" +
 				data.score +
-				"%</strong>. " +
+				"%</strong> — " +
 				data.archetype.title +
-				'.</p><a class="btn btn-primary" href="' +
-				courseUrl +
-				'">Explore the course — EUR 99</a>';
+				".</p>" +
+				'<p class="privacy">Nothing in your inbox in a minute? Check spam, or reply to the email and we will re-send it.</p>';
+			$("od-teaser-copy").textContent = "Report sent to " + email + ".";
 		} catch (error) {
 			err.textContent = "Could not reach the server (" + (error.message || "network error") + "). Please try again.";
 			err.hidden = false;
@@ -311,10 +322,12 @@ const courseUrl = "https://dreamanddare-course-platform.vercel.app/?course=01_bu
 	.diag-title { font-family: 'Outfit', sans-serif; font-size: 1.9rem; font-weight: 800; line-height: 1.2; margin-bottom: 0.6rem; letter-spacing: -0.3px; }
 	.diag-sub { color: var(--text-secondary); margin: 0 auto; max-width: 620px; }
 	.diag-layout { display: grid; grid-template-columns: 1.35fr 1fr; gap: 1.25rem; align-items: start; }
+	.quiz-col { min-width: 0; }
 	.panel {
 		background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 14px;
 		padding: 1.5rem; backdrop-filter: var(--glass-blur); box-shadow: 0 4px 24px rgba(15, 23, 42, 0.04);
 	}
+	.panel[hidden] { display: none; }
 	.panel-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.25rem; }
 	.panel-head h3 { font-family: 'Outfit', sans-serif; font-size: 0.85rem; font-weight: 600; color: var(--text-muted); }
 	.progress-track { flex: 1; max-width: 180px; height: 6px; background: rgba(99, 102, 241, 0.1); border-radius: 999px; overflow: hidden; }
@@ -344,24 +357,37 @@ const courseUrl = "https://dreamanddare-course-platform.vercel.app/?course=01_bu
 	.nav-row .btn { padding: 0.55rem 1.2rem; font-size: 0.88rem; }
 	.nav-row .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
 
-	.result-panel { position: sticky; top: 100px; }
+	.result-panel { position: sticky; top: 92px; }
 	.score-label { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); }
 	.score-value { font-family: 'Outfit', sans-serif; font-size: 2.8rem; font-weight: 800; line-height: 1.1; margin: 0.2rem 0; }
 	.score-sub { font-size: 0.88rem; color: var(--text-secondary); }
 	.archetype-box { margin-top: 1.25rem; padding-left: 1rem; border-left: 3px solid var(--color-dream); }
 	.archetype-tag { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); }
 	.archetype-title { font-family: 'Outfit', sans-serif; font-size: 1.1rem; font-weight: 700; margin: 0.25rem 0; }
-	.archetype-desc { font-size: 0.88rem; color: var(--text-secondary); }
-	.prescriptions { margin-top: 1rem; display: flex; flex-direction: column; gap: 0.5rem; }
-	.prescription {
-		font-size: 0.84rem; color: var(--text-secondary); background: rgba(99, 102, 241, 0.05);
-		border-radius: 8px; padding: 0.6rem 0.8rem; line-height: 1.5;
+
+	.report-teaser {
+		margin-top: 1.25rem; padding: 0.85rem 1rem; border-radius: 10px;
+		background: rgba(13, 148, 136, 0.06); border: 1px dashed rgba(13, 148, 136, 0.35);
+		transition: background 0.2s ease, border-color 0.2s ease;
 	}
+	.report-teaser.is-ready { background: rgba(99, 102, 241, 0.08); border-color: var(--color-dream); border-style: solid; }
+	.report-teaser-title { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-dare); margin-bottom: 0.3rem; }
+	.report-teaser.is-ready .report-teaser-title { color: var(--color-dream); }
+	.report-teaser p { margin: 0; font-size: 0.84rem; color: var(--text-secondary); line-height: 1.5; }
+
 	.cta-btn { width: 100%; margin-top: 1.25rem; font-size: 0.9rem; }
 	.cta-note { font-size: 0.74rem; color: var(--text-muted); text-align: center; margin-top: 0.6rem; }
 
-	.gate { margin-top: 1.25rem; }
-	.gate h3 { font-family: 'Outfit', sans-serif; font-size: 1.3rem; font-weight: 700; margin-bottom: 0.3rem; }
+	.gate {
+		border-color: rgba(99, 102, 241, 0.28);
+		box-shadow: 0 10px 30px rgba(99, 102, 241, 0.10);
+	}
+	.gate-kicker {
+		display: inline-block; font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+		color: var(--color-dream); margin-bottom: 0.5rem;
+	}
+	.gate h3 { font-family: 'Outfit', sans-serif; font-size: 1.35rem; font-weight: 700; margin-bottom: 0.3rem; }
+	.gate-score-line { font-size: 0.95rem; color: var(--text-primary); margin-bottom: 0.5rem; }
 	.gate-copy { color: var(--text-secondary); font-size: 0.93rem; margin-bottom: 1.25rem; }
 	.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
 	.form-group { display: flex; flex-direction: column; gap: 0.3rem; margin-bottom: 0.9rem; }
@@ -375,11 +401,16 @@ const courseUrl = "https://dreamanddare-course-platform.vercel.app/?course=01_bu
 	.gate .btn-primary:disabled { opacity: 0.6; cursor: wait; }
 	.form-error { color: #b91c1c; font-size: 0.86rem; margin-top: 0.7rem; }
 	.privacy { font-size: 0.74rem; color: var(--text-muted); margin-top: 0.7rem; text-align: center; }
+	.link-back {
+		display: block; margin: 0.9rem auto 0; padding: 0; background: none; border: none;
+		font-family: inherit; font-size: 0.82rem; color: var(--text-secondary); cursor: pointer; text-decoration: underline;
+	}
+	.link-back:hover { color: var(--color-dream); }
 
 	@media (max-width: 900px) {
 		.diag-layout { grid-template-columns: 1fr; }
 		.result-panel { position: static; }
 		.diag-title { font-size: 1.5rem; }
-		.form-row { grid-template-columns: 1fr; }
+		.form-row { grid-template-columns: 1fr; gap: 0; }
 	}
 </style>
