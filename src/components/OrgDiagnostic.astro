@@ -39,21 +39,21 @@ const courseUrl = "https://dreamanddare-course-platform.vercel.app/?course=01_bu
 				<p class="gate-score-line" id="od-gate-summary"></p>
 				<p class="gate-copy">The email holds your one-page report: what your archetype means for your company, and three prescriptions you can act on this week.</p>
 				<form id="od-gate-form">
+					<div class="form-group">
+						<label for="od-email">Work email <span aria-hidden="true">*</span></label>
+						<input type="email" id="od-email" name="email" placeholder="alex@company.com" required autocomplete="email" />
+					</div>
 					<div class="form-row">
 						<div class="form-group">
 							<label for="od-name">Name</label>
 							<input type="text" id="od-name" name="name" placeholder="Alex" autocomplete="name" />
 						</div>
 						<div class="form-group">
-							<label for="od-email">Work email <span aria-hidden="true">*</span></label>
-							<input type="email" id="od-email" name="email" placeholder="alex@company.com" required autocomplete="email" />
-						</div>
-					</div>
-					<div class="form-row">
-						<div class="form-group">
 							<label for="od-company">Company</label>
 							<input type="text" id="od-company" name="company" placeholder="Northwind GmbH" autocomplete="organization" />
 						</div>
+					</div>
+					<div class="form-row">
 						<div class="form-group">
 							<label for="od-companySize">Team size</label>
 							<select id="od-companySize" name="companySize">
@@ -312,8 +312,15 @@ const courseUrl = "https://dreamanddare-course-platform.vercel.app/?course=01_bu
 </script>
 
 <style is:global>
-	.org-diag { margin: 3rem 0; }
-	.diag-intro { text-align: center; max-width: 680px; margin: 0 auto 2rem; }
+	/* The widget breaks out of the 720px article column so the quiz and the
+	   email form both have room; it stays centred on the page. */
+	.org-diag {
+		--diag-w: 1060px;
+		width: min(var(--diag-w), calc(100vw - 3rem));
+		max-width: none;
+		margin: 3rem 0 3rem calc(50% - min(var(--diag-w), calc(100vw - 3rem)) / 2);
+	}
+	.diag-intro { text-align: center; max-width: 720px; margin: 0 auto 2rem; }
 	.diag-badge {
 		display: inline-block; background: rgba(99, 102, 241, 0.08); border: 1px solid rgba(99, 102, 241, 0.15);
 		color: var(--color-dream); padding: 0.3rem 0.9rem; border-radius: 9999px; font-size: 0.75rem;
@@ -321,11 +328,11 @@ const courseUrl = "https://dreamanddare-course-platform.vercel.app/?course=01_bu
 	}
 	.diag-title { font-family: 'Outfit', sans-serif; font-size: 1.9rem; font-weight: 800; line-height: 1.2; margin-bottom: 0.6rem; letter-spacing: -0.3px; }
 	.diag-sub { color: var(--text-secondary); margin: 0 auto; max-width: 620px; }
-	.diag-layout { display: grid; grid-template-columns: 1.35fr 1fr; gap: 1.25rem; align-items: start; }
+	.diag-layout { display: grid; grid-template-columns: 1.5fr 1fr; gap: 1.25rem; align-items: start; }
 	.quiz-col { min-width: 0; }
 	.panel {
 		background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 14px;
-		padding: 1.5rem; backdrop-filter: var(--glass-blur); box-shadow: 0 4px 24px rgba(15, 23, 42, 0.04);
+		padding: 1.65rem; backdrop-filter: var(--glass-blur); box-shadow: 0 4px 24px rgba(15, 23, 42, 0.04);
 	}
 	.panel[hidden] { display: none; }
 	.panel-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.25rem; }
@@ -390,9 +397,10 @@ const courseUrl = "https://dreamanddare-course-platform.vercel.app/?course=01_bu
 	.gate-score-line { font-size: 0.95rem; color: var(--text-primary); margin-bottom: 0.5rem; }
 	.gate-copy { color: var(--text-secondary); font-size: 0.93rem; margin-bottom: 1.25rem; }
 	.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
-	.form-group { display: flex; flex-direction: column; gap: 0.3rem; margin-bottom: 0.9rem; }
+	.form-group { display: flex; flex-direction: column; gap: 0.3rem; margin-bottom: 0.9rem; min-width: 0; }
 	.form-group label { font-size: 0.78rem; font-weight: 600; color: var(--text-secondary); }
 	.form-group input, .form-group select {
+		width: 100%; min-width: 0; box-sizing: border-box;
 		padding: 0.7rem 0.85rem; border-radius: 9px; border: 1px solid var(--border-color);
 		background: #fff; font-family: inherit; font-size: 0.92rem; color: var(--text-primary);
 	}
