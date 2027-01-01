@@ -1,4 +1,4 @@
-﻿---
+---
 // Inline organizational diagnostic widget, embedded inside a post.
 // Posts opt in with frontmatter: embed: diagnostic
 const courseUrl = "https://dreamanddare-course-platform.vercel.app/?course=01_business-organization";
@@ -6,8 +6,8 @@ const courseUrl = "https://dreamanddare-course-platform.vercel.app/?course=01_bu
 
 <section class="org-diag" id="org-diagnostic">
 	<div class="diag-intro">
-		<span class="diag-badge">Free 繚 4 minutes 繚 No signup to start</span>
-		<h2 class="diag-title">Is your structure helping you grow ??or holding you back?</h2>
+		<span class="diag-badge">Free · 4 minutes · No signup to start</span>
+		<h2 class="diag-title">Is your structure helping you grow — or holding you back?</h2>
 		<p class="diag-sub">Rate how often each of these ten behaviors happens in your company. You'll get a Structural Alignment Score, your organizational archetype, and three concrete prescriptions.</p>
 	</div>
 
@@ -19,7 +19,7 @@ const courseUrl = "https://dreamanddare-course-platform.vercel.app/?course=01_bu
 			</div>
 			<div>
 				<span class="scenario-tag" id="od-scenario-tag">Shadow Process</span>
-				<h4 class="scenario-title" id="od-scenario-title">Loading??/h4>
+				<h4 class="scenario-title" id="od-scenario-title">Loading…</h4>
 				<p class="scenario-text" id="od-scenario-text"></p>
 				<div class="choices" id="od-choices"></div>
 			</div>
@@ -32,21 +32,21 @@ const courseUrl = "https://dreamanddare-course-platform.vercel.app/?course=01_bu
 
 		<aside class="panel result-panel">
 			<div class="score-label">Structural Alignment Score</div>
-			<div class="score-value" id="od-live-score">??/div>
+			<div class="score-value" id="od-live-score">—</div>
 			<div class="score-sub" id="od-live-sub">Answer to see your score</div>
 			<div class="archetype-box">
 				<div class="archetype-tag">Identified Archetype</div>
-				<div class="archetype-title" id="od-live-archetype">??/div>
+				<div class="archetype-title" id="od-live-archetype">—</div>
 				<p class="archetype-desc" id="od-live-desc"></p>
 			</div>
 			<div class="prescriptions" id="od-live-prescriptions"></div>
-			<a class="btn btn-primary cta-btn" id="od-course-cta" href={courseUrl}>Explore the course ??EUR 99</a>
-			<p class="cta-note">The Adaptive Organization 繚 6 chapters 繚 includes a 30-day Business Minecraft simulation licence.</p>
+			<a class="btn btn-primary cta-btn" id="od-course-cta" href={courseUrl}>Explore the course — EUR 99</a>
+			<p class="cta-note">The Adaptive Organization · 6 chapters · includes a 30-day Business Minecraft simulation licence.</p>
 		</aside>
 	</div>
 
 	<div class="gate panel" id="od-gate" hidden>
-		<h3>Get your full report ??and keep it</h3>
+		<h3>Get your full report — and keep it</h3>
 		<p class="gate-copy">Your score, archetype and three prescriptions, emailed to you as a one-page report.</p>
 		<form id="od-gate-form">
 			<div class="form-row">
@@ -67,11 +67,11 @@ const courseUrl = "https://dreamanddare-course-platform.vercel.app/?course=01_bu
 				<div class="form-group">
 					<label for="od-companySize">Team size</label>
 					<select id="od-companySize" name="companySize">
-						<option value="">Select??/option>
-						<option value="1-10">1??0</option>
-						<option value="11-50">11??0</option>
-						<option value="51-200">51??00</option>
-						<option value="201-500">201??00</option>
+						<option value="">Select…</option>
+						<option value="1-10">1–10</option>
+						<option value="11-50">11–50</option>
+						<option value="51-200">51–200</option>
+						<option value="201-500">201–500</option>
 						<option value="500+">500+</option>
 					</select>
 				</div>
@@ -105,9 +105,9 @@ const courseUrl = "https://dreamanddare-course-platform.vercel.app/?course=01_bu
 			sub: "High Structural Harmony",
 			desc: "Your formal structures closely mirror real-world operational flows. Teams make decisions at the edge with high psychological safety and minimal shadow workarounds.",
 			prescriptions: [
-				"Protect the decision edge ??keep spending and scope authority where the work happens; review thresholds quarterly so autonomy does not silently erode.",
-				"Codify what already works ??turn the unwritten habits your teams rely on into short playbooks so growth does not dilute them.",
-				"Watch for drift ??re-run this diagnostic every quarter; structural debt creeps in fastest after headcount jumps.",
+				"Protect the decision edge — keep spending and scope authority where the work happens; review thresholds quarterly so autonomy does not silently erode.",
+				"Codify what already works — turn the unwritten habits your teams rely on into short playbooks so growth does not dilute them.",
+				"Watch for drift — re-run this diagnostic every quarter; structural debt creeps in fastest after headcount jumps.",
 			],
 		},
 		shadow: {
@@ -115,9 +115,9 @@ const courseUrl = "https://dreamanddare-course-platform.vercel.app/?course=01_bu
 			sub: "High Shadow Dependency",
 			desc: "Your business stays alive through heroic personal workarounds, backchannel DMs and tribal memory. Output is maintained, but fragility is critical if key individuals leave.",
 			prescriptions: [
-				"Formalize the shadow flow ??do not punish backchannel approvals; codify them as delegated authority with clear spending thresholds.",
-				"Prune multi-signature bottlenecks ??remove sequential founder sign-off on small contracts to reclaim days of execution velocity.",
-				"Kill single-person knowledge ??document the one report or deploy only one veteran can run; that is your biggest bus-factor risk.",
+				"Formalize the shadow flow — do not punish backchannel approvals; codify them as delegated authority with clear spending thresholds.",
+				"Prune multi-signature bottlenecks — remove sequential founder sign-off on small contracts to reclaim days of execution velocity.",
+				"Kill single-person knowledge — document the one report or deploy only one veteran can run; that is your biggest bus-factor risk.",
 			],
 		},
 		formal: {
@@ -125,9 +125,9 @@ const courseUrl = "https://dreamanddare-course-platform.vercel.app/?course=01_bu
 			sub: "High Bureaucratic Drag",
 			desc: "Formal reporting lines, redundant committee sign-offs and multi-signature checklists are strangling execution velocity. Talented employees are burning out fighting friction.",
 			prescriptions: [
-				"Set decision rights, not approvals ??replace sign-off chains with a single accountable owner per decision type and a spending ceiling.",
-				"Collapse the requisition loop ??cap standard client agreements at two signatures; everything else becomes exception handling.",
-				"Measure cycle time ??track days between request and start; friction is invisible until it is measured.",
+				"Set decision rights, not approvals — replace sign-off chains with a single accountable owner per decision type and a spending ceiling.",
+				"Collapse the requisition loop — cap standard client agreements at two signatures; everything else becomes exception handling.",
+				"Measure cycle time — track days between request and start; friction is invisible until it is measured.",
 			],
 		},
 	};
@@ -202,9 +202,9 @@ const courseUrl = "https://dreamanddare-course-platform.vercel.app/?course=01_bu
 		const a = archetypes[key];
 
 		if (answered === 0) {
-			$("od-live-score").textContent = "??;
+			$("od-live-score").textContent = "—";
 			$("od-live-sub").textContent = "Answer to see your score";
-			$("od-live-archetype").textContent = "??;
+			$("od-live-archetype").textContent = "—";
 			$("od-live-desc").textContent = "";
 			$("od-live-prescriptions").innerHTML = "";
 		} else {
@@ -257,7 +257,7 @@ const courseUrl = "https://dreamanddare-course-platform.vercel.app/?course=01_bu
 		if (!email) return;
 		err.hidden = true;
 		$("od-submit-btn").disabled = true;
-		$("od-submit-btn").textContent = "Sending your report??;
+		$("od-submit-btn").textContent = "Sending your report…";
 
 		const payload = {
 			email,
@@ -277,17 +277,17 @@ const courseUrl = "https://dreamanddare-course-platform.vercel.app/?course=01_bu
 			const data = await res.json();
 			if (!res.ok) throw new Error(data.detail || "Request failed");
 			state.submitted = true;
-			$("od-submit-btn").textContent = "Report sent ??;
+			$("od-submit-btn").textContent = "Report sent";
 			$("od-gate").innerHTML =
 				'<h3>Check your inbox</h3><p class="gate-copy">Your report is on its way to <strong>' +
 				email.replace(/</g, "&lt;") +
 				"</strong>. Score: <strong>" +
 				data.score +
-				"%</strong> ??" +
+				"%</strong>. " +
 				data.archetype.title +
 				'.</p><a class="btn btn-primary" href="' +
 				courseUrl +
-				'">Explore the course ??EUR 99</a>';
+				'">Explore the course — EUR 99</a>';
 		} catch (error) {
 			err.textContent = "Could not reach the server (" + (error.message || "network error") + "). Please try again.";
 			err.hidden = false;
