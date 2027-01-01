@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
+import OrgDiagnostic from '../../components/OrgDiagnostic.astro';
 
 export async function getStaticPaths() {
   const posts = await getCollection('posts');
@@ -50,6 +51,8 @@ if (entry.data.category) {
 		<div class="markdown-content">
 			<Content />
 		</div>
+
+		{entry.data.embed === 'diagnostic' && <OrgDiagnostic />}
 	</article>
 
 	<!-- Dynamic Mermaid Loader Client Script -->

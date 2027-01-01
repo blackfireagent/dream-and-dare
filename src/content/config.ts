@@ -13,6 +13,7 @@ const postsCollection = defineCollection({
       return val;
     }),
     layout: z.string().optional().nullable(),
+    embed: z.string().optional().nullable(),
   })
 });
 

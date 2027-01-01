@@ -14,7 +14,6 @@ const isPosts = pathname.includes(`${base}/posts`);
 const isCourses = pathname.includes(`${base}/courses`);
 const isSoftware = pathname.includes(`${base}/software`);
 const isAbout = pathname.includes(`${base}/about`);
-const isDiagnostic = pathname.includes(`${base}/diagnostic`);
 ---
 
 <!doctype html>
@@ -197,7 +196,6 @@ const isDiagnostic = pathname.includes(`${base}/diagnostic`);
 				<a href={`${base}/posts/`} class={isPosts ? 'active' : ''}>Posts</a>
 				<a href={`${base}/courses/`} class={isCourses ? 'active' : ''}>Curricula</a>
 				<a href={`${base}/software/`} class={isSoftware ? 'active' : ''}>Products</a>
-				<a href={`${base}/diagnostic/`} class={isDiagnostic ? 'active' : ''}>Diagnostic</a>
 				<a href={`${base}/about/`} class={isAbout ? 'active' : ''}>About</a>
 			</nav>
 		</header>

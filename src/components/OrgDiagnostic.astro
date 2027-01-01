@@ -1,0 +1,385 @@
+﻿---
+// Inline organizational diagnostic widget, embedded inside a post.
+// Posts opt in with frontmatter: embed: diagnostic
+const courseUrl = "https://dreamanddare-course-platform.vercel.app/?course=01_business-organization";
+---
+
+<section class="org-diag" id="org-diagnostic">
+	<div class="diag-intro">
+		<span class="diag-badge">Free 繚 4 minutes 繚 No signup to start</span>
+		<h2 class="diag-title">Is your structure helping you grow ??or holding you back?</h2>
+		<p class="diag-sub">Rate how often each of these ten behaviors happens in your company. You'll get a Structural Alignment Score, your organizational archetype, and three concrete prescriptions.</p>
+	</div>
+
+	<div class="diag-layout">
+		<div class="panel">
+			<div class="panel-head">
+				<h3 id="od-progress-label">Scenario 1 of 10</h3>
+				<div class="progress-track"><div class="progress-fill" id="od-progress-fill"></div></div>
+			</div>
+			<div>
+				<span class="scenario-tag" id="od-scenario-tag">Shadow Process</span>
+				<h4 class="scenario-title" id="od-scenario-title">Loading??/h4>
+				<p class="scenario-text" id="od-scenario-text"></p>
+				<div class="choices" id="od-choices"></div>
+			</div>
+			<div class="nav-row">
+				<button class="btn btn-secondary" id="od-back-btn" disabled>Back</button>
+				<span class="counter" id="od-counter">1 / 10</span>
+				<button class="btn btn-primary" id="od-next-btn" disabled>Next</button>
+			</div>
+		</div>
+
+		<aside class="panel result-panel">
+			<div class="score-label">Structural Alignment Score</div>
+			<div class="score-value" id="od-live-score">??/div>
+			<div class="score-sub" id="od-live-sub">Answer to see your score</div>
+			<div class="archetype-box">
+				<div class="archetype-tag">Identified Archetype</div>
+				<div class="archetype-title" id="od-live-archetype">??/div>
+				<p class="archetype-desc" id="od-live-desc"></p>
+			</div>
+			<div class="prescriptions" id="od-live-prescriptions"></div>
+			<a class="btn btn-primary cta-btn" id="od-course-cta" href={courseUrl}>Explore the course ??EUR 99</a>
+			<p class="cta-note">The Adaptive Organization 繚 6 chapters 繚 includes a 30-day Business Minecraft simulation licence.</p>
+		</aside>
+	</div>
+
+	<div class="gate panel" id="od-gate" hidden>
+		<h3>Get your full report ??and keep it</h3>
+		<p class="gate-copy">Your score, archetype and three prescriptions, emailed to you as a one-page report.</p>
+		<form id="od-gate-form">
+			<div class="form-row">
+				<div class="form-group">
+					<label for="od-name">Name</label>
+					<input type="text" id="od-name" name="name" placeholder="Alex" autocomplete="name" />
+				</div>
+				<div class="form-group">
+					<label for="od-email">Work email <span aria-hidden="true">*</span></label>
+					<input type="email" id="od-email" name="email" placeholder="alex@company.com" required autocomplete="email" />
+				</div>
+			</div>
+			<div class="form-row">
+				<div class="form-group">
+					<label for="od-company">Company</label>
+					<input type="text" id="od-company" name="company" placeholder="Northwind GmbH" autocomplete="organization" />
+				</div>
+				<div class="form-group">
+					<label for="od-companySize">Team size</label>
+					<select id="od-companySize" name="companySize">
+						<option value="">Select??/option>
+						<option value="1-10">1??0</option>
+						<option value="11-50">11??0</option>
+						<option value="51-200">51??00</option>
+						<option value="201-500">201??00</option>
+						<option value="500+">500+</option>
+					</select>
+				</div>
+			</div>
+			<button type="submit" class="btn btn-primary" id="od-submit-btn">Email me my full report</button>
+			<p class="form-error" id="od-form-error" hidden></p>
+			<p class="privacy">One email with your report. No newsletter, no sharing.</p>
+		</form>
+	</div>
+</section>
+
+<script is:inline define:vars={{ courseUrl }}>
+	const API = "https://dreamanddare-course-api-485594582462.europe-west4.run.app/api/leads/diagnostic";
+
+	const scenarios = [
+		{ id: 1, title: "The Slack Backchannel Sign-Off", type: "Shadow Process", cls: "shadow", text: "Senior engineers ping product leads directly on Slack DMs for urgent scope approval because filing a formal Jira ticket takes 8 business days." },
+		{ id: 2, title: "The Micro-Expense Chokepoint", type: "Formal Red Tape", cls: "formal", text: "A director earning EUR 5,000 must wait 5 business days for the founder to sign off on a EUR 50 software plugin, causing project stagnation." },
+		{ id: 3, title: "The Informal Hallway Arbiter", type: "Informal Network", cls: "shadow", text: "Customer escalations are consistently resolved by walking over to a senior colleague's desk, completely bypassing the official escalation manual." },
+		{ id: 4, title: "Departmental Metric Silos", type: "Misaligned Culture", cls: "culture", text: "Marketing celebrates low cost-per-lead targets while Sales discards most of those leads as junk; neither team coordinates on pipeline quality." },
+		{ id: 5, title: "The Psychological Error Freeze", type: "Company Culture", cls: "culture", text: "Team members refrain from suggesting process improvements because previous honest mistakes were publicly scrutinised in management meetings." },
+		{ id: 6, title: "The Hero Firefighter Dependency", type: "Shadow Process", cls: "shadow", text: "Critical deployments only ship because one person stays late on Sunday nights to manually fix undocumented configurations." },
+		{ id: 7, title: "The Ghost Reporting Web", type: "Informal Network", cls: "shadow", text: "On paper, junior managers report to the VP of Operations, but they exclusively seek guidance and approval from an informal senior peer." },
+		{ id: 8, title: "The Custom Feature Concession", type: "Role Ambiguity", cls: "formal", text: "Sales reps promise bespoke client features during negotiations without consulting engineering, creating backlog chaos." },
+		{ id: 9, title: "The 5-Signature Requisition Loop", type: "Formal Red Tape", cls: "formal", text: "Standard client agreements require sequential sign-offs from Legal, Finance, Operations, Sales Director and CEO before onboarding can begin." },
+		{ id: 10, title: "The Tribal Knowledge Bottleneck", type: "Shadow Process", cls: "shadow", text: "Only one veteran operations specialist knows how to compile the end-of-month client reports; when she is out, reporting halts entirely." },
+	];
+
+	const archetypes = {
+		adaptive: {
+			title: "The Adaptive Autonomous Engine",
+			sub: "High Structural Harmony",
+			desc: "Your formal structures closely mirror real-world operational flows. Teams make decisions at the edge with high psychological safety and minimal shadow workarounds.",
+			prescriptions: [
+				"Protect the decision edge ??keep spending and scope authority where the work happens; review thresholds quarterly so autonomy does not silently erode.",
+				"Codify what already works ??turn the unwritten habits your teams rely on into short playbooks so growth does not dilute them.",
+				"Watch for drift ??re-run this diagnostic every quarter; structural debt creeps in fastest after headcount jumps.",
+			],
+		},
+		shadow: {
+			title: "The Fragile Hero Mesh",
+			sub: "High Shadow Dependency",
+			desc: "Your business stays alive through heroic personal workarounds, backchannel DMs and tribal memory. Output is maintained, but fragility is critical if key individuals leave.",
+			prescriptions: [
+				"Formalize the shadow flow ??do not punish backchannel approvals; codify them as delegated authority with clear spending thresholds.",
+				"Prune multi-signature bottlenecks ??remove sequential founder sign-off on small contracts to reclaim days of execution velocity.",
+				"Kill single-person knowledge ??document the one report or deploy only one veteran can run; that is your biggest bus-factor risk.",
+			],
+		},
+		formal: {
+			title: "The Bureaucratic Gridlock",
+			sub: "High Bureaucratic Drag",
+			desc: "Formal reporting lines, redundant committee sign-offs and multi-signature checklists are strangling execution velocity. Talented employees are burning out fighting friction.",
+			prescriptions: [
+				"Set decision rights, not approvals ??replace sign-off chains with a single accountable owner per decision type and a spending ceiling.",
+				"Collapse the requisition loop ??cap standard client agreements at two signatures; everything else becomes exception handling.",
+				"Measure cycle time ??track days between request and start; friction is invisible until it is measured.",
+			],
+		},
+	};
+
+	const choiceLabels = [
+		{ key: "none", label: "Not present", hint: "Never or almost never happens" },
+		{ key: "occasional", label: "Occasional", hint: "Happens now and then" },
+		{ key: "widespread", label: "Widespread", hint: "A normal part of how we work" },
+	];
+
+	const state = { index: 0, answers: {}, submitted: false };
+	const $ = (id) => document.getElementById(id);
+
+	function compute() {
+		let penalty = 0, shadow = 0, redTape = 0;
+		for (const sc of scenarios) {
+			const v = state.answers[sc.id];
+			if (!v) continue;
+			const w = v === "widespread" ? 2 : v === "occasional" ? 1 : 0;
+			penalty += w * 5;
+			if (sc.cls === "shadow") shadow += w;
+			if (sc.cls === "formal") redTape += w;
+		}
+		const score = Math.max(15, 100 - penalty);
+		const key = score >= 80 ? "adaptive" : shadow > redTape ? "shadow" : "formal";
+		return { score, key };
+	}
+
+	function renderScenario() {
+		const sc = scenarios[state.index];
+		const current = state.answers[sc.id];
+		$("od-scenario-tag").textContent = sc.type;
+		$("od-scenario-tag").className = "scenario-tag " + sc.cls;
+		$("od-scenario-title").textContent = sc.title;
+		$("od-scenario-text").textContent = sc.text;
+		$("od-progress-label").textContent = "Scenario " + (state.index + 1) + " of " + scenarios.length;
+		$("od-progress-fill").style.width = Math.round(((state.index + 1) / scenarios.length) * 100) + "%";
+		$("od-counter").textContent = (state.index + 1) + " / " + scenarios.length;
+
+		const box = $("od-choices");
+		box.innerHTML = "";
+		for (const c of choiceLabels) {
+			const btn = document.createElement("button");
+			btn.type = "button";
+			btn.className = "choice" + (current === c.key ? " selected" : "");
+			btn.innerHTML =
+				'<span class="choice-label">' + c.label + '</span><span class="choice-hint">' + c.hint + "</span>";
+			btn.addEventListener("click", () => {
+				state.answers[sc.id] = c.key;
+				updateLive();
+				if (state.index < scenarios.length - 1) {
+					setTimeout(() => {
+						state.index += 1;
+						renderScenario();
+					}, 160);
+				} else {
+					renderScenario();
+				}
+			});
+			box.appendChild(btn);
+		}
+
+		$("od-back-btn").disabled = state.index === 0;
+		const isLast = state.index === scenarios.length - 1;
+		$("od-next-btn").textContent = isLast ? "See my results" : "Next";
+		$("od-next-btn").disabled = !current;
+	}
+
+	function updateLive() {
+		const answered = scenarios.filter((sc) => state.answers[sc.id]).length;
+		const { score, key } = compute();
+		const a = archetypes[key];
+
+		if (answered === 0) {
+			$("od-live-score").textContent = "??;
+			$("od-live-sub").textContent = "Answer to see your score";
+			$("od-live-archetype").textContent = "??;
+			$("od-live-desc").textContent = "";
+			$("od-live-prescriptions").innerHTML = "";
+		} else {
+			$("od-live-score").textContent = score + "%";
+			$("od-live-sub").textContent = a.sub;
+			$("od-live-archetype").textContent = a.title;
+			$("od-live-desc").textContent = a.desc;
+			const list = $("od-live-prescriptions");
+			list.innerHTML = "";
+			for (const p of a.prescriptions) {
+				const li = document.createElement("div");
+				li.className = "prescription";
+				li.textContent = p;
+				list.appendChild(li);
+			}
+		}
+
+		$("od-back-btn").disabled = state.index === 0;
+		$("od-next-btn").disabled = !state.answers[scenarios[state.index].id];
+		$("od-next-btn").textContent = state.index === scenarios.length - 1 ? "See my results" : "Next";
+		$("od-live-score").style.color = score >= 80 ? "#0d9488" : key === "shadow" ? "#d97706" : "#dc2626";
+
+		if (answered === scenarios.length && !state.submitted) {
+			$("od-gate").hidden = false;
+		}
+	}
+
+	$("od-back-btn").addEventListener("click", () => {
+		if (state.index > 0) {
+			state.index -= 1;
+			renderScenario();
+		}
+	});
+
+	$("od-next-btn").addEventListener("click", () => {
+		if (!state.answers[scenarios[state.index].id]) return;
+		if (state.index < scenarios.length - 1) {
+			state.index += 1;
+			renderScenario();
+		} else if (!state.submitted) {
+			$("od-gate").hidden = false;
+			$("od-gate").scrollIntoView({ behavior: "smooth", block: "center" });
+		}
+	});
+
+	$("od-gate-form").addEventListener("submit", async (e) => {
+		e.preventDefault();
+		const email = $("od-email").value.trim();
+		const err = $("od-form-error");
+		if (!email) return;
+		err.hidden = true;
+		$("od-submit-btn").disabled = true;
+		$("od-submit-btn").textContent = "Sending your report??;
+
+		const payload = {
+			email,
+			name: $("od-name").value.trim() || null,
+			company: $("od-company").value.trim() || null,
+			companySize: $("od-companySize").value || null,
+			answers: Object.fromEntries(scenarios.map((sc) => [String(sc.id), state.answers[sc.id] || "none"])),
+			source: "blog-diagnostic",
+		};
+
+		try {
+			const res = await fetch(API, {
+				method: "POST",
+				headers: { "Content-Type": "application/json" },
+				body: JSON.stringify(payload),
+			});
+			const data = await res.json();
+			if (!res.ok) throw new Error(data.detail || "Request failed");
+			state.submitted = true;
+			$("od-submit-btn").textContent = "Report sent ??;
+			$("od-gate").innerHTML =
+				'<h3>Check your inbox</h3><p class="gate-copy">Your report is on its way to <strong>' +
+				email.replace(/</g, "&lt;") +
+				"</strong>. Score: <strong>" +
+				data.score +
+				"%</strong> ??" +
+				data.archetype.title +
+				'.</p><a class="btn btn-primary" href="' +
+				courseUrl +
+				'">Explore the course ??EUR 99</a>';
+		} catch (error) {
+			err.textContent = "Could not reach the server (" + (error.message || "network error") + "). Please try again.";
+			err.hidden = false;
+			$("od-submit-btn").disabled = false;
+			$("od-submit-btn").textContent = "Email me my full report";
+		}
+	});
+
+	renderScenario();
+	updateLive();
+</script>
+
+<style is:global>
+	.org-diag { margin: 3rem 0; }
+	.diag-intro { text-align: center; max-width: 680px; margin: 0 auto 2rem; }
+	.diag-badge {
+		display: inline-block; background: rgba(99, 102, 241, 0.08); border: 1px solid rgba(99, 102, 241, 0.15);
+		color: var(--color-dream); padding: 0.3rem 0.9rem; border-radius: 9999px; font-size: 0.75rem;
+		font-weight: 600; margin-bottom: 1rem; letter-spacing: 0.5px; text-transform: uppercase;
+	}
+	.diag-title { font-family: 'Outfit', sans-serif; font-size: 1.9rem; font-weight: 800; line-height: 1.2; margin-bottom: 0.6rem; letter-spacing: -0.3px; }
+	.diag-sub { color: var(--text-secondary); margin: 0 auto; max-width: 620px; }
+	.diag-layout { display: grid; grid-template-columns: 1.35fr 1fr; gap: 1.25rem; align-items: start; }
+	.panel {
+		background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 14px;
+		padding: 1.5rem; backdrop-filter: var(--glass-blur); box-shadow: 0 4px 24px rgba(15, 23, 42, 0.04);
+	}
+	.panel-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.25rem; }
+	.panel-head h3 { font-family: 'Outfit', sans-serif; font-size: 0.85rem; font-weight: 600; color: var(--text-muted); }
+	.progress-track { flex: 1; max-width: 180px; height: 6px; background: rgba(99, 102, 241, 0.1); border-radius: 999px; overflow: hidden; }
+	.progress-fill { height: 100%; width: 10%; background: linear-gradient(90deg, var(--color-dream), var(--color-dare)); border-radius: 999px; transition: width 0.25s ease; }
+	.scenario-tag {
+		display: inline-block; font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+		padding: 0.2rem 0.55rem; border-radius: 6px; margin-bottom: 0.75rem;
+	}
+	.scenario-tag.shadow { background: rgba(217, 119, 6, 0.12); color: #b45309; }
+	.scenario-tag.formal { background: rgba(220, 38, 38, 0.1); color: #b91c1c; }
+	.scenario-tag.culture { background: rgba(99, 102, 241, 0.1); color: #4338ca; }
+	.scenario-title { font-family: 'Outfit', sans-serif; font-size: 1.3rem; font-weight: 700; margin-bottom: 0.5rem; }
+	.scenario-text { color: var(--text-secondary); font-size: 0.98rem; margin-bottom: 1.25rem; }
+	.choices { display: flex; flex-direction: column; gap: 0.55rem; }
+	.choice {
+		display: flex; flex-direction: column; align-items: flex-start; gap: 0.1rem;
+		width: 100%; text-align: left; padding: 0.8rem 1rem; border-radius: 10px;
+		border: 1px solid var(--border-color); background: rgba(255, 255, 255, 0.6);
+		cursor: pointer; transition: all 0.18s ease; font-family: inherit;
+	}
+	.choice:hover { border-color: var(--border-hover); background: #fff; transform: translateY(-1px); }
+	.choice.selected { border-color: var(--color-dream); background: rgba(99, 102, 241, 0.08); box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12); }
+	.choice-label { font-weight: 600; font-size: 0.92rem; color: var(--text-primary); }
+	.choice-hint { font-size: 0.78rem; color: var(--text-muted); }
+	.nav-row { display: flex; justify-content: space-between; align-items: center; margin-top: 1.25rem; }
+	.counter { font-size: 0.82rem; color: var(--text-muted); }
+	.nav-row .btn { padding: 0.55rem 1.2rem; font-size: 0.88rem; }
+	.nav-row .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+	.result-panel { position: sticky; top: 100px; }
+	.score-label { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); }
+	.score-value { font-family: 'Outfit', sans-serif; font-size: 2.8rem; font-weight: 800; line-height: 1.1; margin: 0.2rem 0; }
+	.score-sub { font-size: 0.88rem; color: var(--text-secondary); }
+	.archetype-box { margin-top: 1.25rem; padding-left: 1rem; border-left: 3px solid var(--color-dream); }
+	.archetype-tag { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); }
+	.archetype-title { font-family: 'Outfit', sans-serif; font-size: 1.1rem; font-weight: 700; margin: 0.25rem 0; }
+	.archetype-desc { font-size: 0.88rem; color: var(--text-secondary); }
+	.prescriptions { margin-top: 1rem; display: flex; flex-direction: column; gap: 0.5rem; }
+	.prescription {
+		font-size: 0.84rem; color: var(--text-secondary); background: rgba(99, 102, 241, 0.05);
+		border-radius: 8px; padding: 0.6rem 0.8rem; line-height: 1.5;
+	}
+	.cta-btn { width: 100%; margin-top: 1.25rem; font-size: 0.9rem; }
+	.cta-note { font-size: 0.74rem; color: var(--text-muted); text-align: center; margin-top: 0.6rem; }
+
+	.gate { margin-top: 1.25rem; }
+	.gate h3 { font-family: 'Outfit', sans-serif; font-size: 1.3rem; font-weight: 700; margin-bottom: 0.3rem; }
+	.gate-copy { color: var(--text-secondary); font-size: 0.93rem; margin-bottom: 1.25rem; }
+	.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
+	.form-group { display: flex; flex-direction: column; gap: 0.3rem; margin-bottom: 0.9rem; }
+	.form-group label { font-size: 0.78rem; font-weight: 600; color: var(--text-secondary); }
+	.form-group input, .form-group select {
+		padding: 0.7rem 0.85rem; border-radius: 9px; border: 1px solid var(--border-color);
+		background: #fff; font-family: inherit; font-size: 0.92rem; color: var(--text-primary);
+	}
+	.form-group input:focus, .form-group select:focus { outline: none; border-color: var(--color-dream); box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12); }
+	.gate .btn-primary { width: 100%; font-family: inherit; }
+	.gate .btn-primary:disabled { opacity: 0.6; cursor: wait; }
+	.form-error { color: #b91c1c; font-size: 0.86rem; margin-top: 0.7rem; }
+	.privacy { font-size: 0.74rem; color: var(--text-muted); margin-top: 0.7rem; text-align: center; }
+
+	@media (max-width: 900px) {
+		.diag-layout { grid-template-columns: 1fr; }
+		.result-panel { position: static; }
+		.diag-title { font-size: 1.5rem; }
+		.form-row { grid-template-columns: 1fr; }
+	}
+</style>
